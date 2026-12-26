@@ -8,11 +8,11 @@
     "part_size": 1600000000
   },
   "python": {
-    "version": "3.12.10",
-    "file": "python-3.12.10-embed-amd64.zip",
-    "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip",
-    "size": 11133606,
-    "sha256": "4acbed6dd1c744b0376e3b1cf57ce906f9dc9e95e68824584c8099a63025a3c3",
+    "version": "3.14.11",
+    "file": "python-3.14.11-embed-amd64.zip",
+    "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+    "size": 1,
+    "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
     "mirror": true,
     "license": "PSF-2.0"
   },
@@ -74,11 +74,11 @@
     {
       "name": "ctranslate2",
       "version": "4.8.4",
-      "file": "ctranslate2-4.8.4-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/af/25/cca7f6807d37cbfd9eebed8bbf136f5214c31d7d66de267ad05b676e9deb/ctranslate2-4.8.4-cp312-cp312-win_amd64.whl",
-      "sha256": "056db4b4c2a31b7811d453155a3d6ab316ddb1dc104f413beee7bce26bcbf92d",
+      "file": "ctranslate2-4.8.4-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/50/98/6bd005eb63150a8d029aa06076180bc3452243b56da592c770128ac6f47b/ctranslate2-4.8.4-cp314-cp314-win_amd64.whl",
+      "sha256": "4b322215f3b8eaab1db45b9e6aebfb8ddfe1336651e15a569c90826bfdb4b136",
       "cuda": false,
-      "size": 20371102
+      "size": 20638792
     },
     {
       "name": "faster-whisper",
@@ -91,12 +91,12 @@
     },
     {
       "name": "filelock",
-      "version": "4.2.4",
-      "file": "filelock-4.2.4-py3-none-any.whl",
-      "url": "https://files.pythonhosted.org/packages/e0/1b/5e74289a1878e666bb4b65fe5805a04cafcac2aa5f519ef1ead67ef91c56/filelock-4.2.4-py3-none-any.whl",
-      "sha256": "301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e",
+      "version": "4.7.0",
+      "file": "filelock-4.7.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/98/67/9a25620cfe8714d1cbc824dfa137726f51c3f96907d03481d59dc4b9a826/filelock-4.7.0-py3-none-any.whl",
+      "sha256": "4683ff145006a0a568ae9ebcacedab5b7c36974ff1852beb8d24eb543b68769b",
       "cuda": false,
-      "size": 162475
+      "size": 250968
     },
     {
       "name": "flatbuffers",
@@ -173,20 +173,20 @@
     {
       "name": "numpy",
       "version": "2.5.4",
-      "file": "numpy-2.5.4-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/12/33/fefe62073dc8acfd0f2b9ed7c003af2f50aa61555e113e6db02b8f79f145/numpy-2.5.4-cp312-cp312-win_amd64.whl",
-      "sha256": "a7b1b6353e36a7e50de2973a38d705c88ee93adcf120673cee7f45a4a3fa223a",
+      "file": "numpy-2.5.4-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/52/9a/e1e512ebc948d5b9dd33b08736760f0ebbed2848fd4eda1f553088a6dcee/numpy-2.5.4-cp314-cp314-win_amd64.whl",
+      "sha256": "2ca144f15135b6212a5c47b1e2aeca6e412f102f95a2d5d88d8aec77eb255de3",
       "cuda": false,
-      "size": 12573091
+      "size": 12703552
     },
     {
       "name": "onnxruntime",
       "version": "1.31.1",
-      "file": "onnxruntime-1.31.1-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/45/b2/793b4051d8dc6acb379ead9b72050f0ffa283ca49a6904add2e218b83e2e/onnxruntime-1.31.1-cp312-cp312-win_amd64.whl",
-      "sha256": "ae8a9a351efda685cc59a66226cdefaa37a126c1d66872ca23a2de9425326130",
+      "file": "onnxruntime-1.31.1-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/e5/e9/9112e9322aef42bff80e805915b61cdcbb82577589bdd42dedf73a5ff9b6/onnxruntime-1.31.1-cp314-cp314-win_amd64.whl",
+      "sha256": "0a3998e18cb667ef54287556bd62291a788ed235723dd90c83b2294b24e71d81",
       "cuda": false,
-      "size": 14888466
+      "size": 15268752
     },
     {
       "name": "packaging",
@@ -209,11 +209,11 @@
     {
       "name": "PyYAML",
       "version": "6.0.3",
-      "file": "pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
-      "url": "https://files.pythonhosted.org/packages/86/bf/899e81e4cce32febab4fb42bb97dcdf66bc135272882d1987881a4b519e9/pyyaml-6.0.3-cp312-cp312-win_amd64.whl",
-      "sha256": "5fcd34e47f6e0b794d17de1b4ff496c00986e1c83f7ab2fb8fcfe9616ff7477b",
+      "file": "pyyaml-6.0.3-cp314-cp314-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/23/20/bb6982b26a40bb43951265ba29d4c246ef0ff59c9fdcdf0ed04e0687de4d/pyyaml-6.0.3-cp314-cp314-win_amd64.whl",
+      "sha256": "4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac",
       "cuda": false,
-      "size": 154003
+      "size": 156429
     },
     {
       "name": "tokenizers",

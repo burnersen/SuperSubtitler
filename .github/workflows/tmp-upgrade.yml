@@ -1,0 +1,35 @@
+name: tmp upgrade
+on: { push: { branches: [python-314-ffmpeg-91] } }
+permissions: { contents: read }
+jobs:
+  upgrade:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - run: |
+          mkdir up | Out-Null
+          gh release download v0.4.5 -p SuperSubtitler.exe -D up
+          go build -o new.exe .
+          cd up
+          $ini = (.\SuperSubtitler.exe -printdefaults | Out-String) -replace '(?m)^(detect_model|model_transcribe|model_translate)=.*$', '$1=tiny'
+          Set-Content SuperSubtitler_Config.ini $ini
+          Select-String python_version SuperSubtitler_Config.ini
+          .\SuperSubtitler.exe -setup; if ($LASTEXITCODE) { exit 1 }
+          .\Python\python.exe -V; Get-Content .ss_ffmpeg
+          Copy-Item ..\new.exe SuperSubtitler.exe -Force
+          .\SuperSubtitler.exe -setup; if ($LASTEXITCODE) { exit 1 }
+          $v = .\Python\python.exe -V; $v; Get-Content .ss_ffmpeg, Python\.ss_python
+          if ($v -notmatch '3\.14\.11') { exit 1 }
+          if (Test-Path Python\python312.dll) { exit 1 }
+          if ((Get-Content .ss_ffmpeg) -notmatch '^9\.1 ') { exit 1 }
+          .\Python\python.exe -m pip list
+          .\ffmpeg.exe -version | Select-Object -First 3
+          Invoke-WebRequest https://raw.githubusercontent.com/openai/whisper/main/tests/jfk.flac -OutFile jfk.flac
+          .\SuperSubtitler.exe -auto jfk.flac; if ($LASTEXITCODE) { exit 1 }
+          Get-Content jfk.en.srt
+          $t = (Get-Item Python\.ss_python).LastWriteTime
+          .\SuperSubtitler.exe -setup; if ((Get-Item Python\.ss_python).LastWriteTime -ne $t) { Write-Host 'reinstalled again'; exit 1 }

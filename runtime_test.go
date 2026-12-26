@@ -167,7 +167,14 @@ func TestUsesPinnedEngine(t *testing.T) {
 	s = defaultSettings()
 	s.pythonVersion = "3.13.1"
 	if usesPinnedEngine(s) {
-		t.Error("another Python cannot use cp312 wheels")
+		t.Error("another Python cannot use the pinned wheels")
+	}
+	// An INI written by 0.4.5 or older names the Python shipped back then.
+	if !usesPinnedEngine(parseSettings("python_version=3.12.10\n")) {
+		t.Error("the former default python_version must select the pinned set")
+	}
+	if usesPinnedEngine(parseSettings("python_version=3.13.1\n")) {
+		t.Error("a python_version of the user's own must be kept")
 	}
 }
 

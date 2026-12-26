@@ -15,8 +15,8 @@
 # the LGPL asks of anyone who passes the binaries on).
 set -euo pipefail
 
-FF_VERSION=8.1.2
-FF_SHA256=464beb5e7bf0c311e68b45ae2f04e9cc2af88851abb4082231742a74d97b524c
+FF_VERSION=9.1
+FF_SHA256=1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
 ZLIB_VERSION=1.3.1
 ZLIB_SHA256=9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
 
@@ -32,6 +32,12 @@ fetch() { # url file sha256
   echo "$3  $2" | sha256sum -c -
 }
 fetch "https://ffmpeg.org/releases/ffmpeg-${FF_VERSION}.tar.xz" "ffmpeg-${FF_VERSION}.tar.xz" "$FF_SHA256"
+# The SHA-256 above says "the file we chose", the signature says "made by FFmpeg".
+export GNUPGHOME="$WORK/gnupg"; mkdir -p "$GNUPGHOME"; chmod 700 "$GNUPGHOME"
+curl -fsSL https://ffmpeg.org/ffmpeg-devel.asc | gpg --batch --quiet --import
+curl -fsSL -o "$WORK/ffmpeg.asc" "https://ffmpeg.org/releases/ffmpeg-${FF_VERSION}.tar.xz.asc"
+gpg --batch --status-fd 1 --verify "$WORK/ffmpeg.asc" "ffmpeg-${FF_VERSION}.tar.xz" 2>/dev/null |
+  grep -q "^\[GNUPG:\] VALIDSIG .*FCF986EA15E6E293A5644F10B4322F04D67658D8" || { echo "FFmpeg signature check failed"; exit 1; }
 fetch "https://zlib.net/fossils/zlib-${ZLIB_VERSION}.tar.gz" "zlib-${ZLIB_VERSION}.tar.gz" "$ZLIB_SHA256"
 
 DEPS=$WORK/deps

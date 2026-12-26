@@ -111,7 +111,7 @@ func defaultSettings() AppSettings {
 		computeType:            "float16",
 		computeTypeLowMem:      "int8",
 		beamSize:               5,
-		pythonVersion:          "3.12.10",
+		pythonVersion:          "3.14.11",
 		engineSpec:             defaultEngineSpec,
 		installCUDA:            true,
 		vadFilter:              true,
@@ -258,7 +258,11 @@ func applySetting(s *AppSettings, key, val string) {
 	case "beam_size":
 		s.beamSize = atoi(s.beamSize)
 	case "python_version":
-		s.pythonVersion = val
+		// The INI stores the default it was created with. A former default is
+		// no choice of the user's: it means "the shipped Python".
+		if val != "3.12.10" {
+			s.pythonVersion = val
+		}
 	case "engine_spec":
 		s.engineSpec = val
 	case "install_cuda":

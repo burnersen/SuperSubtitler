@@ -139,7 +139,7 @@ SUBTITLE CLEANER
 
 FFMPEG
   ffmpeg.exe and ffprobe.exe do all the audio/video work.
-  SuperSubtitler downloads its own FFmpeg build (8.1.2, LGPL,
+  SuperSubtitler downloads its own FFmpeg build (9.1, LGPL,
   made from the official source) and checks it; an FFmpeg of another origin
   next to the EXE is replaced by it once, so every install
   works with the same FFmpeg.

@@ -56,7 +56,7 @@ func pythonEmbedURL(version string) string {
 	return fmt.Sprintf("https://www.python.org/ftp/python/%s/python-%s-embed-amd64.zip", version, version)
 }
 
-// pthName turns "3.12.10" into "python312._pth" (the embeddable's path file).
+// pthName turns "3.14.11" into "python314._pth" (the embeddable's path file).
 func pthName(version string) string {
 	parts := strings.Split(version, ".")
 	if len(parts) < 2 {
@@ -214,7 +214,9 @@ func ensurePython(ctx context.Context, pythonDir string) error {
 			"NOT the tested set (restore the defaults to get it back).")
 	}
 
-	if !fileExists(pyExe) {
+	// Another Python than the wanted one (an older SuperSubtitler installed it,
+	// and its packages only fit that version): installEmbeddedPython replaces it.
+	if !fileExists(pyExe) || !markerMatches(filepath.Join(pythonDir, pythonMarkerName), appSettings.pythonVersion) {
 		if err := installEmbeddedPython(ctx, pythonDir, pinned); err != nil {
 			return err
 		}
@@ -238,6 +240,10 @@ func ensurePython(ctx context.Context, pythonDir string) error {
 	}
 	return nil
 }
+
+// pythonMarkerName records which Python version is in Python\. Installs made
+// before it existed have none and are replaced once.
+const pythonMarkerName = ".ss_python"
 
 func markerMatches(marker, spec string) bool {
 	data, err := os.ReadFile(marker)
@@ -274,6 +280,13 @@ func installEmbeddedPython(ctx context.Context, pythonDir string, pinned bool) e
 	}
 	defer os.Remove(tmpPath)
 	spinner.UpdateText("Extracting Python...")
+	// Never extract over another Python: files of two versions would mix. The
+	// old one goes only now that the new one is downloaded and checked. The
+	// folder holds nothing but what SuperSubtitler installed itself.
+	if err := os.RemoveAll(pythonDir); err != nil {
+		_ = spinner.Stop()
+		return fmt.Errorf("Downloader.go: installEmbeddedPython (remove the old Python, is another SuperSubtitler still running?): %w", err)
+	}
 	if err := extractZipAll(tmpPath, pythonDir); err != nil {
 		_ = spinner.Stop()
 		return err
@@ -281,6 +294,10 @@ func installEmbeddedPython(ctx context.Context, pythonDir string, pinned bool) e
 	if err := unlockEmbeddedSitePackages(pythonDir); err != nil {
 		_ = spinner.Stop()
 		return err
+	}
+	if err := os.WriteFile(filepath.Join(pythonDir, pythonMarkerName), []byte(appSettings.pythonVersion), 0644); err != nil {
+		_ = spinner.Stop()
+		return fmt.Errorf("Downloader.go: installEmbeddedPython (write marker): %w", err)
 	}
 	_ = spinner.Stop()
 	pOK.Println("Embedded Python installed.")
