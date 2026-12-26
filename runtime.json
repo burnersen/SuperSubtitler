@@ -11,7 +11,7 @@
     "version": "3.14.11",
     "file": "python-3.14.11-embed-amd64.zip",
     "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
-    "size": 1,
+    "size": 12663205,
     "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
     "mirror": true,
     "license": "PSF-2.0"
@@ -26,11 +26,11 @@
     "license": "MIT"
   },
   "ffmpeg": {
-    "version": "8.1.2",
-    "file": "ffmpeg-8.1.2-supersubtitler-win64-lgpl.zip",
+    "version": "9.1",
+    "file": "ffmpeg-9.1-supersubtitler-win64-lgpl.zip",
     "url": "",
-    "size": 24602813,
-    "sha256": "bba1a9e4ed6565057ef3a032b0cd394ff795206df467bd45f99d6cd64bff3586",
+    "size": 25216200,
+    "sha256": "d9aa258951e7a8dba07723284766a7b9bb90dc2cc690fd777a804570d4c9efea",
     "mirror": true,
     "license": "LGPL-2.1-or-later (own build from the official source; sources in the mirror)"
   },
