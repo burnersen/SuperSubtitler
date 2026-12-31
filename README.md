@@ -2,6 +2,8 @@
 
 # 💬 SuperSubtitler
 
+**English** · [Deutsch](README.de.md)
+
 ### Drop a video, get clean subtitles back: automatic speech-to-subtitle, drag-and-drop.
 
 **Automatic subtitle generator with faster-whisper, for Windows. International, GPU-accelerated, one EXE.**
